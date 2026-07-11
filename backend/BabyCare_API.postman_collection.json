@@ -1,0 +1,191 @@
+{
+    "info": {
+        "_postman_id": "babycare-api-collection",
+        "name": "BabyCare Store API",
+        "description": "Koleksi API untuk BabyCare Online Store",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "http://localhost:3000",
+            "type": "string"
+        }
+    ],
+    "item": [
+        {
+            "name": "Products",
+            "item": [
+                {
+                    "name": "Get All Products",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/products",
+                        "description": "Mendapatkan semua produk"
+                    }
+                },
+                {
+                    "name": "Get Product by ID",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/products/1",
+                        "description": "Mendapatkan produk berdasarkan ID"
+                    }
+                },
+                {
+                    "name": "Get Products by Category",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/products/category/Pakaian",
+                        "description": "Filter produk berdasarkan kategori"
+                    }
+                },
+                {
+                    "name": "Create Product",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/api/products",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Baby Carrier Premium\",\n    \"price\": 380000,\n    \"category\": \"Aksesoris\",\n    \"image\": \"image/baby-carrier.jpg\",\n    \"description\": \"Gendongan bayi ergonomis nyaman untuk perjalanan jauh.\",\n    \"stock\": 25\n}"
+                        },
+                        "description": "Tambah produk baru"
+                    }
+                },
+                {
+                    "name": "Update Product",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{baseUrl}}/api/products/1",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Baby Bath Set Premium Updated\",\n    \"price\": 275000,\n    \"category\": \"Perlengkapan Mandi\",\n    \"image\": \"image/baby bath set.jpg\",\n    \"description\": \"Paket sabun dan sampo bayi organik update.\",\n    \"stock\": 60\n}"
+                        },
+                        "description": "Update produk berdasarkan ID"
+                    }
+                },
+                {
+                    "name": "Delete Product",
+                    "request": {
+                        "method": "DELETE",
+                        "url": "{{baseUrl}}/api/products/7",
+                        "description": "Hapus produk berdasarkan ID"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/api/auth/register",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"customer@gmail.com\",\n    \"password\": \"password123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login Customer",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/api/auth/login",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"customer@gmail.com\",\n    \"password\": \"password123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login Admin",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/api/auth/login",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"admin@babycare.com\",\n    \"password\": \"admin123\"\n}"
+                        }
+                    }
+                },
+                {
+                    "name": "Get All Users",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/auth/users"
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Orders",
+            "item": [
+                {
+                    "name": "Checkout (Create Order)",
+                    "request": {
+                        "method": "POST",
+                        "url": "{{baseUrl}}/api/orders/checkout",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"user_email\": \"customer@gmail.com\",\n    \"customer_name\": \"Budi Santoso\",\n    \"customer_phone\": \"081234567890\",\n    \"customer_address\": \"Jl. Merdeka No. 10, Jakarta Selatan\",\n    \"payment_method\": \"Transfer Bank\",\n    \"items\": [\n        { \"id\": 1, \"name\": \"Baby Bath Set Premium\", \"price\": 250000, \"qty\": 1 },\n        { \"id\": 2, \"name\": \"Cotton Baby Romper\", \"price\": 85000, \"qty\": 2 }\n    ]\n}"
+                        },
+                        "description": "Buat pesanan baru + notifikasi WA ke owner"
+                    }
+                },
+                {
+                    "name": "Get All Orders (Admin)",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/orders",
+                        "description": "Semua pesanan untuk admin dashboard"
+                    }
+                },
+                {
+                    "name": "Track Order by Resi",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/orders/track/BC-123456",
+                        "description": "Lacak paket berdasarkan nomor resi"
+                    }
+                },
+                {
+                    "name": "Get Orders by User Email",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/orders/user/customer@gmail.com",
+                        "description": "Riwayat pesanan customer tertentu"
+                    }
+                },
+                {
+                    "name": "Get Order Detail",
+                    "request": {
+                        "method": "GET",
+                        "url": "{{baseUrl}}/api/orders/1",
+                        "description": "Detail satu pesanan + item-itemnya"
+                    }
+                },
+                {
+                    "name": "Update Order Status (Admin)",
+                    "request": {
+                        "method": "PUT",
+                        "url": "{{baseUrl}}/api/orders/1/status",
+                        "header": [{"key": "Content-Type", "value": "application/json"}],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"status\": \"Diproses\"\n}"
+                        },
+                        "description": "Update status: Pending / Diproses / Dikirim / Selesai"
+                    }
+                }
+            ]
+        }
+    ]
+}
