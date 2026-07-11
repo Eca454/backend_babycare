@@ -8,7 +8,7 @@ const orderRoutes = require('./routes/orders');
 const authRoutes = require('./routes/auth');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000; // Hardcoded for Railway deployment (service domain routes to port 3000)
 
 // Middleware
 app.use(cors());
