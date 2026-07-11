@@ -8,7 +8,7 @@ const orderRoutes = require('./routes/orders');
 const authRoutes = require('./routes/auth');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = 3000; // Hardcoded untuk Railway
 
 // Middleware
 app.use(cors());
@@ -22,30 +22,30 @@ app.use('/api/auth', authRoutes);
 
 // Root endpoint
 app.get('/', (req, res) => {
-    res.json({ 
-        message: 'BabyCare Store API',
-        version: '1.0.0',
-        endpoints: {
-            products: '/api/products',
-            orders: '/api/orders',
-            auth: '/api/auth'
-        }
-    });
+ res.json({ 
+ message: 'BabyCare Store API',
+ version: '1.0.0',
+ endpoints: {
+ products: '/api/products',
+ orders: '/api/orders',
+ auth: '/api/auth'
+ }
+ });
 });
 
 // Error handler
 app.use((err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).json({ 
-        success: false, 
-        message: 'Internal Server Error',
-        error: err.message 
-    });
+ console.error(err.stack);
+ res.status(500).json({ 
+ success: false, 
+ message: 'Internal Server Error',
+ error: err.message 
+ });
 });
 
 // Initialize database then start server
 initDb().then(() => {
-    app.listen(PORT, () => {
-        console.log(`🚀 Server running on http://localhost:${PORT}`);
-    });
+ app.listen(PORT, () => {
+ console.log(`🚀 Server running on http://localhost:${PORT}`);
+ });
 });
